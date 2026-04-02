@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>A-List Brands | Luxury Footwear Atelier – Home | Products | Contact</title>
+    <!-- Google Fonts + Font Awesome -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&family=Playfair+Display:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #0a0c15 0%, #121520 100%);
+            color: #e8e6e1;
+            overflow-x: hidden;
+        }
+        /* Custom Scrollbar */
+        
+         ::-webkit-scrollbar {
+            width: 6px;
+        }
+        
+         ::-webkit-scrollbar-track {
+            background: #1e1f2a;
+            border-radius: 10px;
+        }
+        
+         ::-webkit-scrollbar-thumb {
+            background: linear-gradient(135deg, #d4af37, #b8860b);
+            border-radius: 10px;
+        }
+        /* ========== PREMIUM SIDEBAR NAVIGATION (UNIFIED) ========== */
+        
+        nav {
+            width: 280px;
+            background: linear-gradient(145deg, rgba(10, 12, 20, 0.98), rgba(18, 20, 28, 0.98));
+            backdrop-filter: blur(12px);
+            height: 100vh;
+            padding-top: 3rem;
+            position: fixed;
+            left: 0;
+            top: 0;
+            border-right: 1px solid rgba(212, 175, 55, 0.25);
+            z-index: 1100;
+            transition: all 0.3s ease;
+            box-shadow: 8px 0 32px rgba(0, 0, 0, 0.3);
+        }
+        
+        nav::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: -1px;
+            width: 2px;
+            height: 100%;
+            background: linear-gradient(180deg, #d4af37, #ffdf8c, #d4af37);
+            opacity: 0.4;
+        }
+        
+        nav ul {
+            list-style: none;
+            padding: 0 1.5rem;
+        }
+        
+        nav ul li {
+            margin: 2rem 0;
+        }
+        
+        nav ul li a {
+            text-decoration: none;
+            color: #e8e6e1;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 12px 20px;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            letter-spacing: 1px;
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+        }
+        
+        nav ul li a i {
+            font-size: 1.3rem;
+            color: #d4af37;
+            width: 28px;
+            transition: transform 0.3s;
+        }
+        
+        nav ul li a::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 0%;
+            height: 100%;
+            background: linear-gradient(90deg, rgba(212, 175, 55, 0.15), transparent);
+            transition: width 0.4s ease;
+            z-index: -1;
+            border-radius: 50px;
+        }
+        
+        nav ul li a:hover::before {
+            width: 100%;
+        }
+        
+        nav ul li a:hover {
+            color: #d4af37;
+            transform: translateX(8px);
+        }
+        
+        nav ul li a:hover i {
+            transform: scale(1.1);
+        }
+        
+        .nav-brand {
+            text-align: center;
+            margin-bottom: 3rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.3);
+        }
+        
+        .nav-brand h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.6rem;
+            background: linear-gradient(135deg, #fff, #d4af37);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: 2px;
+        }
+        
+        .nav-brand p {
+            font-size: 0.7rem;
+            color: #d4af37;
+            opacity: 0.7;
+        }
+        /* Header */
+        
+        header {
+            background: linear-gradient(135deg, rgba(15, 18, 28, 0.95), rgba(10, 12, 20, 0.98));
+            backdrop-filter: blur(10px);
+            color: white;
+            text-align: center;
+            padding: 1.2rem 2rem;
+            position: fixed;
+            top: 0;
+            left: 280px;
+            right: 0;
+            z-index: 1000;
+            border-bottom: 2px solid rgba(212, 175, 55, 0.5);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+        }
+        
+        header h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            font-weight: 800;
+            letter-spacing: 3px;
+            background: linear-gradient(135deg, #ffffff, #d4af37, #ffdf8c);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            display: inline-block;
+        }
+        
+        header h1 i {
+            background: none;
+            -webkit-background-clip: unset;
+            color: #d4af37;
+            margin: 0 8px;
+        }
+        /* Main Content Container */
+        
+        .content {
+            margin-left: 280px;
+            margin-top: 100px;
+            margin-bottom: 80px;
+            padding: 2rem 2.5rem;
+            min-height: calc(100vh - 180px);
+        }
+        /* Page sections */
+        
+        .page-section {
+            display: none;
+            animation: fadeUp 0.5s ease forwards;
+        }
+        
+        .page-section.active-page {
+            display: block;
+        }
+        /* ========== HOME PAGE (original hero + grid) ========== */
+        
+        .hero-product {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 3rem;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 4rem;
+            background: linear-gradient(145deg, rgba(25, 28, 40, 0.6), rgba(18, 20, 30, 0.5));
+            border-radius: 48px;
+            padding: 2rem;
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+        }
+        
+        .product-image {
+            flex: 1;
+            min-width: 280px;
+            position: relative;
+            overflow: hidden;
+            border-radius: 32px;
+            box-shadow: 0 25px 40px rgba(0, 0, 0, 0.4);
+        }
+        
+        .product-image img {
+            width: 100%;
+            height: auto;
+            max-height: 500px;
+            object-fit: cover;
+            border-radius: 32px;
+            transition: transform 0.5s ease;
+            display: block;
+        }
+        
+        .product-info {
+            flex: 1;
+            text-align: left;
+            padding: 1rem;
+        }
+        
+        .product-badge {
+            display: inline-block;
+            background: rgba(212, 175, 55, 0.2);
+            backdrop-filter: blur(4px);
+            padding: 0.3rem 1rem;
+            border-radius: 50px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            color: #d4af37;
+            border: 1px solid rgba(212, 175, 55, 0.4);
+            margin-bottom: 1rem;
+        }
+        
+        .product-info h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.8rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #fff, #d4af37);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 0.5rem;
+        }
+        
+        .product-description {
+            line-height: 1.6;
+            margin-bottom: 2rem;
+            color: #c8c6c0;
+        }
+        
+        .product-features {
+            display: flex;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+            margin-bottom: 2rem;
+        }
+        
+        .feature-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(255, 255, 255, 0.05);
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            font-size: 0.8rem;
+        }
+        
+        .feature-item i {
+            color: #d4af37;
+        }
+        
+        .btn-order {
+            background: linear-gradient(95deg, #d4af37, #b8860b);
+            border: none;
+            padding: 14px 32px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1rem;
+            color: #0a0c15;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            font-family: 'Inter', sans-serif;
+            text-decoration: none;
+        }
+        
+        .btn-order:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 28px rgba(212, 175, 55, 0.3);
+        }
+        
+        .collection-section {
+            margin-top: 4rem;
+        }
+        
+        .section-title {
+            text-align: center;
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .section-title span {
+            background: linear-gradient(135deg, #fff, #d4af37);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+            gap: 2rem;
+            margin-top: 1rem;
+        }
+        
+        .product-card {
+            background: rgba(25, 28, 40, 0.7);
+            backdrop-filter: blur(8px);
+            border-radius: 28px;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            cursor: pointer;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-10px);
+            border-color: rgba(212, 175, 55, 0.6);
+        }
+        
+        .card-img {
+            height: 220px;
+            overflow: hidden;
+        }
+        
+        .card-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s;
+        }
+        
+        .card-content {
+            padding: 1rem;
+            text-align: center;
+        }
+        
+        .shoe-letter {
+            display: inline-block;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: #d4af37;
+            background: rgba(0, 0, 0, 0.3);
+            width: 50px;
+            height: 50px;
+            line-height: 50px;
+            border-radius: 50%;
+            margin-bottom: 8px;
+        }
+        
+        .shoe-name {
+            font-weight: 700;
+            font-size: 0.9rem;
+            margin-top: 6px;
+        }
+        /* Products Gallery (clean) */
+        
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 2rem;
+            padding: 1rem 0;
+        }
+        
+        .gallery-item {
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 28px;
+            overflow: hidden;
+            transition: transform 0.3s;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+        }
+        
+        .gallery-item img {
+            width: 100%;
+            height: 260px;
+            object-fit: cover;
+            display: block;
+        }
+        
+        .gallery-item p {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            text-align: center;
+            padding: 1rem;
+            font-weight: 800;
+            color: #d4af37;
+        }
+        /* Contact Page */
+        
+        .contact-wrapper {
+            max-width: 720px;
+            margin: 0 auto;
+        }
+        
+        .contact-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(12px);
+            border-radius: 48px;
+            padding: 2rem;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+        
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 18px;
+            border-radius: 40px;
+            border: none;
+            background: rgba(255, 255, 255, 0.9);
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(95deg, #d4af37, #b8860b);
+            width: 100%;
+            padding: 14px;
+            border-radius: 50px;
+            font-weight: bold;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+        
+        .info-note {
+            text-align: center;
+            margin-top: 1.5rem;
+            font-size: 0.8rem;
+            opacity: 0.8;
+        }
+        
+        footer {
+            background: linear-gradient(105deg, #0c1a0c, #0a120a);
+            text-align: center;
+            padding: 1.2rem;
+            position: fixed;
+            bottom: 0;
+            width: calc(100% - 280px);
+            margin-left: 280px;
+            font-size: 0.8rem;
+            border-top: 1px solid rgba(212, 175, 55, 0.3);
+            z-index: 900;
+        }
+        
+        .whatsapp-float {
+            position: fixed;
+            bottom: 28px;
+            right: 28px;
+            background: #25D366;
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: white;
+            z-index: 1200;
+            text-decoration: none;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+        }
+        
+        @media (max-width: 768px) {
+            nav {
+                width: 80px;
+            }
+            nav ul li a span {
+                display: none;
+            }
+            .nav-brand h3,
+            .nav-brand p {
+                display: none;
+            }
+            header,
+            .content,
+            footer {
+                margin-left: 80px;
+                width: calc(100% - 80px);
+            }
+            .content {
+                padding: 1rem;
+            }
+        }
+        
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .active-nav {
+            color: #d4af37 !important;
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <div class="nav-brand">
+            <h3>✦ A-LIST ✦</h3>
+            <p>EST. 2026</p>
+        </div>
+        <ul>
+            <li><a id="nav-home"><i class="fas fa-home"></i> <span>Home</span></a></li>
+            <li><a id="nav-products"><i class="fas fa-shoe-prints"></i> <span>Products</span></a></li>
+            <li><a id="nav-contacts"><i class="fas fa-headset"></i> <span>Contact</span></a></li>
+        </ul>
+    </nav>
+
+    <header>
+        <h1><i class="fas fa-crown"></i> A-LIST BRANDS <i class="fas fa-gem"></i></h1>
+    </header>
+
+    <div class="content">
+        <!-- ================= HOME SECTION ================= -->
+        <div id="home-section" class="page-section active-page">
+            <div class="hero-product">
+                <div class="product-image">
+                    <img src="C:\Users\User\Documents\Austin\Home .png" alt="Signature Luxury Footwear">
+                </div>
+                <div class="product-info">
+                    <div class="product-badge"><i class="fas fa-star-of-life"></i> Limited Edition</div>
+                    <h2>The Iconic Series</h2>
+                    <div class="product-subtitle" style="color:#b8b5ad; margin-bottom:0.5rem;">Handcrafted Excellence | 14 Exclusive Models</div>
+                    <p class="product-description">Discover the pinnacle of footwear artistry. Each piece in our collection represents a fusion of timeless design, premium materials, and meticulous craftsmanship. From A to N, every letter tells a unique story.</p>
+                    <div class="product-features">
+                        <div class="feature-item"><i class="fas fa-tachometer-alt"></i> Premium Leather</div>
+                        <div class="feature-item"><i class="fas fa-feather-alt"></i> Lightweight Comfort</div>
+                    </div>
+                    <button class="btn-order" id="homeOrderBtn"><i class="fab fa-whatsapp"></i> Order WhatsApp</button>
+                </div>
+            </div>
+            <div class="collection-section">
+                <div class="section-title"><i class="fas fa-star-of-life"></i> <span>THE LETTERS COLLECTION</span> <i class="fas fa-star-of-life"></i></div>
+                <div class="product-grid">
+                    <div class="product-card" data-letter="A">
+                        <div class="card-img"><img src="C:\Users\User\Documents\Austin\blackJordaan.png" alt="BlackJordaan"></div>
+                        <div class="card-content">
+                            <div class="shoe-letter">A</div>
+                            <div class="shoe-name">Black Jordaan</div>
+                        </div>
+                    </div>
+                    <div class="product-card" data-letter="B">
+                        <div class="card-img"><img src="C:\Users\User\Documents\Austin\brownforcer.png" alt="Brownforcer"></div>
+                        <div class="card-content">
+                            <div class="shoe-letter">B</div>
+                            <div class="shoe-name">Brown Forcer</div>
+                        </div>
+                    </div>
+                    <div class="product-card" data-letter="D">
+                        <div class="card-img"><img src="C:\Users\User\Documents\Austin\jeshi.png" alt="Jeshi Force"></div>
+                        <div class="card-content">
+                            <div class="shoe-letter">D</div>
+                            <div class="shoe-name">Jeshi Force</div>
+                        </div>
+                    </div>
+                    <div class="product-card" data-letter="F">
+                        <div class="card-img"><img src="C:\Users\User\Documents\Austin\orangejordan.png" alt="Orange Jordan"></div>
+                        <div class="card-content">
+                            <div class="shoe-letter">F</div>
+                            <div class="shoe-name">Orange Jordan</div>
+                        </div>
+                    </div>
+                    <div class="product-card" data-letter="H">
+                        <div class="card-img"><img src="C:\Users\User\Documents\Austin\redpuma.png" alt="Red Puma"></div>
+                        <div class="card-content">
+                            <div class="shoe-letter">H</div>
+                            <div class="shoe-name">Red Puma</div>
+                        </div>
+                    </div>
+                    <div class="product-card" data-letter="I">
+                        <div class="card-img"><img src="C:\Users\User\Documents\Austin\uniqueCalrks.png" alt="Unique Clarks"></div>
+                        <div class="card-content">
+                            <div class="shoe-letter">I</div>
+                            <div class="shoe-name">Unique Clarks</div>
+                        </div>
+                    </div>
+                    <div class="product-card" data-letter="J">
+                        <div class="card-img"><img src="C:\Users\User\Documents\Austin\vans.png" alt="Vans Classic"></div>
+                        <div class="card-content">
+                            <div class="shoe-letter">J</div>
+                            <div class="shoe-name">Vans Classic</div>
+                        </div>
+                    </div>
+                    <div class="product-card" data-letter="K">
+                        <div class="card-img"><img src="C:\Users\User\Documents\Austin\water.png" alt="Aqua Water"></div>
+                        <div class="card-content">
+                            <div class="shoe-letter">K</div>
+                            <div class="shoe-name">Aqua Water</div>
+                        </div>
+                    </div>
+                    <div class="product-card" data-letter="L">
+                        <div class="card-img"><img src="C:\Users\User\Documents\Austin\whiteclarks.png" alt="White Clarks"></div>
+                        <div class="card-content">
+                            <div class="shoe-letter">L</div>
+                            <div class="shoe-name">White Clarks</div>
+                        </div>
+                    </div>
+                    <div class="product-card" data-letter="M">
+                        <div class="card-img"><img src="C:\Users\User\Documents\Austin\whitepuma.png" alt="White Puma"></div>
+                        <div class="card-content">
+                            <div class="shoe-letter">M</div>
+                            <div class="shoe-name">White Puma</div>
+                        </div>
+                    </div>
+                    <div class="product-card" data-letter="N">
+                        <div class="card-img"><img src="C:\Users\User\Documents\Austin\yellow.png" alt="Gold Wallabees"></div>
+                        <div class="card-content">
+                            <div class="shoe-letter">N</div>
+                            <div class="shoe-name">Gold Wallabees</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= PRODUCTS GALLERY SECTION ================= -->
+        <div id="products-section" class="page-section">
+            <div class="section-title"><span>COMPLETE COLLECTION</span></div>
+            <div class="gallery">
+                <div class="gallery-item"><img src="C:\Users\User\Documents\Austin\blackJordaan.png" alt="A">
+                    <p>A</p>
+                </div>
+                <div class="gallery-item"><img src="C:\Users\User\Documents\Austin\brownforcer.png" alt="B">
+                    <p>B</p>
+                </div>
+                <div class="gallery-item"><img src="C:\Users\User\Documents\Austin\Home .png" alt="C">
+                    <p>C</p>
+                </div>
+                <div class="gallery-item"><img src="C:\Users\User\Documents\Austin\jeshi.png" alt="D">
+                    <p>D</p>
+                </div>
+                <div class="gallery-item"><img src="C:\Users\User\Documents\Austin\ngori.png" alt="E">
+                    <p>E</p>
+                </div>
+                <div class="gallery-item"><img src="C:\Users\User\Documents\Austin\orangejordan.png" alt="F">
+                    <p>F</p>
+                </div>
+                <div class="gallery-item"><img src="C:\Users\User\Documents\Austin\red.png" alt="G">
+                    <p>G</p>
+                </div>
+                <div class="gallery-item"><img src="C:\Users\User\Documents\Austin\redpuma.png" alt="H">
+                    <p>H</p>
+                </div>
+                <div class="gallery-item"><img src="C:\Users\User\Documents\Austin\uniqueCalrks.png" alt="I">
+                    <p>I</p>
+                </div>
+                <div class="gallery-item"><img src="C:\Users\User\Documents\Austin\vans.png" alt="J">
+                    <p>J</p>
+                </div>
+                <div class="gallery-item"><img src="C:\Users\User\Documents\Austin\water.png" alt="K">
+                    <p>K</p>
+                </div>
+                <div class="gallery-item"><img src="C:\Users\User\Documents\Austin\whiteclarks.png" alt="L">
+                    <p>L</p>
+                </div>
+                <div class="gallery-item"><img src="C:\Users\User\Documents\Austin\whitepuma.png" alt="M">
+                    <p>M</p>
+                </div>
+                <div class="gallery-item"><img src="C:\Users\User\Documents\Austin\yellow.png" alt="N">
+                    <p>N</p>
+                </div>
+            </div>
+            <div class="message-card" style="background:rgba(255,255,240,0.05); border-radius: 32px; padding:1.5rem; text-align:center; margin-top:2rem;">
+                <i class="fas fa-heart"></i>
+                <p>Dear customers, to purchase any shoe, please go to the <strong>Contact</strong> page or use the WhatsApp button. Indicate the <strong>letter</strong> assigned to the shoe and your <strong>size</strong>. Thank you for your support!</p>
+            </div>
+        </div>
+
+        <!-- ================= CONTACT SECTION ================= -->
+        <div id="contact-section" class="page-section">
+            <div class="contact-wrapper">
+                <div class="contact-card">
+                    <h2 style="text-align:center;"><i class="fas fa-feather-alt"></i> WhatsApp Concierge</h2>
+                    <div style="text-align:center; margin-bottom:1rem;"><i class="fab fa-whatsapp"></i> Order Directly</div>
+                    <form id="unifiedContactForm">
+                        <div class="form-group"><label><i class="fas fa-user"></i> Full Name</label><input type="text" id="contactName" placeholder="Olivia Muthoni" required></div>
+                        <div class="form-group"><label><i class="fas fa-envelope"></i> Email</label><input type="email" id="contactEmail" placeholder="hello@alist.com" required></div>
+                        <div class="form-group"><label><i class="fas fa-comment-dots"></i> Order details (Letter + Size)</label><textarea id="contactMsg" rows="4" placeholder="Example: I would like shoe 'A' (Black Jordaan) size 42, and 'N' Gold Wallabees size 44. Please confirm price."
+                                required></textarea></div>
+                        <button type="submit" class="btn-primary"><i class="fab fa-whatsapp"></i> Send via WhatsApp</button>
+                    </form>
+                    <div class="info-note"><i class="fas fa-clock"></i> Response within minutes | Dedicated support</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <i class="far fa-copyright"></i> 2026 A-LIST BRANDS <i class="fas fa-crown"></i> | Nairobi · CBD
+    </footer>
+
+    <a href="https://wa.me/254793715258?text=Hello%20A-List%20Brand%2C%20I%20would%20like%20to%20explore%20your%20premium%20collection." class="whatsapp-float" target="_blank"><i class="fab fa-whatsapp"></i></a>
+
+    <script>
+        // Unified page navigation
+        const homeSection = document.getElementById('home-section');
+        const productsSection = document.getElementById('products-section');
+        const contactSection = document.getElementById('contact-section');
+        const navHome = document.getElementById('nav-home');
+        const navProducts = document.getElementById('nav-products');
+        const navContacts = document.getElementById('nav-contacts');
+
+        function showPage(page) {
+            homeSection.classList.remove('active-page');
+            productsSection.classList.remove('active-page');
+            contactSection.classList.remove('active-page');
+            if (page === 'home') homeSection.classList.add('active-page');
+            if (page === 'products') productsSection.classList.add('active-page');
+            if (page === 'contact') contactSection.classList.add('active-page');
+            // update active style
+            [navHome, navProducts, navContacts].forEach(link => link.classList.remove('active-nav'));
+            if (page === 'home') navHome.classList.add('active-nav');
+            if (page === 'products') navProducts.classList.add('active-nav');
+            if (page === 'contact') navContacts.classList.add('active-nav');
+        }
+
+        navHome.addEventListener('click', (e) => {
+            e.preventDefault();
+            showPage('home');
+        });
+        navProducts.addEventListener('click', (e) => {
+            e.preventDefault();
+            showPage('products');
+        });
+        navContacts.addEventListener('click', (e) => {
+            e.preventDefault();
+            showPage('contact');
+        });
+
+        // Home order button + product cards (redirect to contact with prefill)
+        const homeOrderBtn = document.getElementById('homeOrderBtn');
+        if (homeOrderBtn) {
+            homeOrderBtn.addEventListener('click', () => {
+                showPage('contact');
+            });
+        }
+        document.querySelectorAll('.product-card').forEach(card => {
+            card.addEventListener('click', () => {
+                const letter = card.getAttribute('data-letter') || 'Shoe';
+                const msgArea = document.getElementById('contactMsg');
+                if (msgArea) {
+                    msgArea.value = `I would like to order shoe letter ${letter} (${card.querySelector('.shoe-name')?.innerText || 'Model'}). Please provide size options and price.`;
+                }
+                showPage('contact');
+            });
+        });
+
+        // Contact form handler
+        const contactForm = document.getElementById('unifiedContactForm');
+        if (contactForm) {
+            contactForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                const name = document.getElementById('contactName').value.trim();
+                const email = document.getElementById('contactEmail').value.trim();
+                const message = document.getElementById('contactMsg').value.trim();
+                if (!name || !email || !message) {
+                    alert('Please fill in all fields.');
+                    return;
+                }
+                if (!email.includes('@')) {
+                    alert('Valid email please.');
+                    return;
+                }
+                const orderText = `🛍️ ORDER FROM A-LIST%0A👤 Name: ${encodeURIComponent(name)}%0A📧 Email: ${encodeURIComponent(email)}%0A💬 Request: ${encodeURIComponent(message)}`;
+                const phone = "254793715258";
+                window.open(`https://wa.me/${phone}?text=${orderText}`, '_blank');
+                contactForm.reset();
+                const btn = contactForm.querySelector('button');
+                const original = btn.innerHTML;
+                btn.innerHTML = '<i class="fas fa-check"></i> Sent! Opening WA';
+                setTimeout(() => btn.innerHTML = original, 2000);
+            });
+        }
+
+        // set default active nav
+        showPage('home');
+    </script>
+</body>
+
+</html>
